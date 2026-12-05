@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App</title>
+<style>
+:root { --acc: #1f3a5f; --sec: #e9b949; --ok: #1e7d4f; --ko: #b3261e; --bg: #f5f6f8; --card: #ffffff;
+  --ink: #1b1f24; --muted: #5f6873; --line: #dde1e6; --r: 14px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%; }
+header.app { background: var(--acc); color: #fff; padding: 18px 16px 16px; }
+header.app .in, main .in, footer.app .in { max-width: 860px; margin: 0 auto; }
+header.app .et { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--sec); }
+header.app h1 { margin: 4px 0 2px; font-size: 24px; line-height: 1.15; }
+header.app .sub { opacity: .9; font-size: 14px; }
+main { padding: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin: 0 0 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+h2 { font-size: 19px; margin: 0 0 10px; color: var(--acc); }
+h3 { font-size: 16px; margin: 14px 0 6px; }
+.muted { color: var(--muted); font-size: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1 1 auto; }
+button, .btn { font: inherit; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; background: var(--acc);
+  color: #fff; font-weight: 600; min-height: 44px; }
+button.sec, .btn.sec { background: #e8ecf1; color: var(--ink); }
+button.ghost { background: transparent; color: var(--acc); border: 1px solid var(--line); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--sec); outline-offset: 2px; }
+input[type=text], input[type=number], input[type=date], select, textarea { font: inherit; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 44px; width: 100%; }
+label.lab { display: block; font-weight: 600; margin: 10px 0 4px; font-size: 14px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #eef2f7; color: var(--acc);
+  font-size: 12px; font-weight: 600; }
+.bar { height: 10px; background: #e8ecf1; border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+.ok { color: var(--ok); } .ko { color: var(--ko); }
+table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.t th { text-align: left; background: #eef2f7; padding: 8px; }
+table.t td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+footer.app { padding: 18px 16px 30px; color: var(--muted); font-size: 12px; }
+footer.app p { margin: 4px 0; }
+.nascosto { display: none !important; }
+.modale { position: fixed; inset: 0; background: rgba(10,15,25,.55); display: flex; align-items: center;
+  justify-content: center; padding: 16px; z-index: 50; }
+.modale .card { max-width: 440px; width: 100%; }
+#porta { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+#porta .card { max-width: 420px; width: 100%; }
+@media (max-width: 520px) { header.app h1 { font-size: 21px; } main { padding: 12px; } .card { padding: 14px; } }
+@media print { header.app, footer.app, button { display: none !important; } body { background: #fff; } .card { border: 0; box-shadow: none; } }
+
+.schede { margin-top: 10px; }
+.tab.attiva, .doc.attiva { background: var(--acc); color: #fff; }
+.griglia2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.contatore { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; }
+.att h3 { margin: 8px 0 2px; }
+.att p { margin: 4px 0; overflow-wrap: anywhere; }
+.foglio { background: #fff; border: 1px solid var(--line); padding: 28px 30px; margin-top: 12px; font-size: 15px; line-height: 1.45; }
+.foglio h1 { font-size: 22px; margin: 0 0 4px; color: var(--ink); }
+.foglio h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #999; padding-bottom: 2px; margin: 16px 0 6px; color: var(--ink); }
+.foglio p { margin: 3px 0; overflow-wrap: anywhere; }
+.cv-testa p { color: var(--muted); }
+.cv-testa .data { font-size: 12px; }
+.cv-voce { margin-bottom: 8px; }
+.cv-tab { width: 100%; border-collapse: collapse; }
+.cv-tab td { vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid #eee; overflow-wrap: anywhere; }
+.cv-tab td.c1 { width: 36%; }
+.cv-tab td.c1 span { color: var(--muted); font-size: 13px; }
+.lettera p { white-space: normal; }
+@media (max-width: 520px) { .foglio { padding: 16px; } .griglia2 { grid-template-columns: 1fr; } }
+@media print {
+  #intro, #v_te, #v_att, #zona_cancella, #v_doc > .card:not(#risultato), #r_titolo, #r_ok { display: none !important; }
+  #v_doc, #risultato { display: block !important; }
+  .foglio { border: 0; padding: 0; margin: 0; }
+}
+.scelta-att { display: flex; gap: 8px; align-items: center; padding: 6px 0; } .scelta-att input { width: 20px; height: 20px; }
+
+</style></head>
+<body>
+<header class="app"><div class="in"><div class="et"></div><h1></h1><div class="sub"></div></div></header>
+<main><div class="in">
+<section class="card" id="intro">
+  <p id="intro_testo"></p>
+  <p class="muted" id="intro_limiti"></p>
+  <div class="row schede">
+    <button id="tab_te" class="tab attiva" type="button"></button>
+    <button id="tab_att" class="tab sec" type="button"></button>
+    <button id="tab_doc" class="tab sec" type="button"></button>
+  </div>
+</section>
+
+<section id="v_te" class="vista">
+  <div class="card">
+    <h2 id="h_te"></h2>
+    <p class="muted" id="te_spiega"></p>
+    <label class="lab" for="p_nome" id="l_p_nome"></label><input id="p_nome" type="text" data-chiave="nome" required>
+    <label class="lab" for="p_scuola" id="l_p_scuola"></label><input id="p_scuola" type="text" data-chiave="scuola" required>
+    <label class="lab" for="p_anno" id="l_p_anno"></label><input id="p_anno" type="number" inputmode="numeric" min="2025" max="2035" data-chiave="anno" required>
+    <label class="lab" for="p_email" id="l_p_email"></label><input id="p_email" type="text" inputmode="email" autocomplete="off" data-chiave="email">
+    <label class="lab" for="p_studio" id="l_p_studio"></label><input id="p_studio" type="text" data-chiave="studio">
+    <p id="te_ok" class="ok"></p>
+  </div>
+</section>
+
+<section id="v_att" class="vista nascosto">
+  <div class="card">
+    <h2 id="h_att"></h2>
+    <p class="muted" id="att_spiega"></p>
+    <label class="lab" for="a_titolo" id="l_a_titolo"></label><select id="a_titolo"></select>
+    <label class="lab" for="a_cosa" id="l_a_cosa"></label><input id="a_cosa" type="text" required>
+    <label class="lab" for="a_quando" id="l_a_quando"></label><input id="a_quando" type="text">
+    <div class="griglia2">
+      <div><label class="lab" for="a_ore" id="l_a_ore"></label><input id="a_ore" type="number" inputmode="decimal" min="0" max="80" step="0.5"></div>
+      <div><label class="lab" for="a_anni" id="l_a_anni"></label><input id="a_anni" type="number" inputmode="numeric" min="0" max="6"></div>
+    </div>
+    <label class="lab" for="a_fatto" id="l_a_fatto"></label><textarea id="a_fatto" rows="3" required></textarea>
+    <label class="lab" for="a_risultato" id="l_a_risultato"></label><input id="a_risultato" type="text">
+    <p id="a_err" class="ko"></p>
+    <div class="row" style="margin-top:10px"><button id="a_salva" type="button"></button><button id="a_annulla" class="sec nascosto" type="button"></button></div>
+  </div>
+  <div id="attivita"></div>
+</section>
+
+<section id="v_doc" class="vista nascosto">
+  <div class="card">
+    <h2 id="h_doc"></h2>
+    <div class="row">
+      <button id="d_cv" class="doc sec" type="button" data-doc="cv"></button>
+      <button id="d_note" class="doc sec" type="button" data-doc="note"></button>
+      <button id="d_sollecito" class="doc sec" type="button" data-doc="sollecito"></button>
+      <button id="d_grazie" class="doc sec" type="button" data-doc="grazie"></button>
+    </div>
+  </div>
+
+  <div id="f_cv" class="card form-doc nascosto">
+    <h3 id="h_cv"></h3>
+    <p class="muted" id="cv_spiega"></p>
+    <label class="lab" for="cv_layout" id="l_cv_layout"></label><select id="cv_layout"></select>
+    <div class="row" style="margin-top:10px"><button id="cv_crea" type="button"></button></div>
+  </div>
+
+  <div id="f_note" class="card form-doc nascosto">
+    <h3 id="h_note"></h3>
+    <p class="muted" id="note_spiega"></p>
+    <label class="lab" for="n_writer" id="l_n_writer"></label><input id="n_writer" type="text">
+    <label class="lab" for="n_premio" id="l_n_premio"></label><input id="n_premio" type="text">
+    <label class="lab" for="n_sponsor" id="l_n_sponsor"></label><input id="n_sponsor" type="text">
+    <label class="lab" for="n_scopo" id="l_n_scopo"></label><input id="n_scopo" type="text">
+    <label class="lab" for="n_scadenza" id="l_n_scadenza"></label><input id="n_scadenza" type="text">
+    <label class="lab" for="n_invio" id="l_n_invio"></label><select id="n_invio"></select>
+    <label class="lab" for="n_momenti" id="l_n_momenti"></label><textarea id="n_momenti" rows="3"></textarea>
+    <p class="lab" id="l_n_scelta"></p><div id="n_scelta"></div>
+    <div class="row" style="margin-top:10px"><button id="n_crea" type="button"></button></div>
+  </div>
+
+  <div id="f_sollecito" class="card form-doc nascosto">
+    <h3 id="h_sollecito"></h3>
+    <p class="muted" id="sollecito_spiega"></p>
+    <label class="lab" for="s_tipo" id="l_s_tipo"></label><select id="s_tipo"></select>
+    <label class="lab" for="s_premio" id="l_s_premio"></label><input id="s_premio" type="text">
+    <label class="lab" for="s_data" id="l_s_data"></label><input id="s_data" type="text">
+    <label class="lab" for="s_conf" id="l_s_conf"></label><input id="s_conf" type="text">
+    <label class="lab" for="s_extra" id="l_s_extra"></label><input id="s_extra" type="text">
+    <div class="row" style="margin-top:10px"><button id="s_crea" type="button"></button></div>
+  </div>
+
+  <div id="f_grazie" class="card form-doc nascosto">
+    <h3 id="h_grazie"></h3>
+    <p class="muted" id="grazie_spiega"></p>
+    <label class="lab" for="g_saluto" id="l_g_saluto"></label><input id="g_saluto" type="text">
+    <label class="lab" for="g_premio" id="l_g_premio"></label><input id="g_premio" type="text">
+    <label class="lab" for="g_aiuto" id="l_g_aiuto"></label><textarea id="g_aiuto" rows="2"></textarea>
+    <label class="lab" for="g_scopo" id="l_g_scopo"></label><textarea id="g_scopo" rows="2"></textarea>
+    <label class="lab" for="g_college" id="l_g_college"></label><input id="g_college" type="text">
+    <div class="row" style="margin-top:10px"><button id="g_crea" type="button"></button></div>
+  </div>
+
+  <div id="risultato" class="card nascosto">
+    <div class="row"><h3 class="grow" id="r_titolo"></h3>
+      <button id="r_stampa" type="button"></button><button id="r_copia" class="sec" type="button"></button></div>
+    <p id="r_ok" class="ok nascosto"></p>
+    <div id="foglio"></div>
+    <textarea id="r_testo" rows="12" class="nascosto"></textarea>
+  </div>
+</section>
+
+<section class="card" id="zona_cancella">
+  <h3 id="h_cancella"></h3>
+  <p class="muted" id="cancella_spiega"></p>
+  <button id="cancella" class="ghost" type="button"></button>
+</section>
+
+</div></main>
+<footer class="app"><div class="in"></div></footer>
+<script>
+const CONFIG = {"titolo": "The Write-It-Once Application Kit", "testi": {"etichetta": "Extra 3", "per_lettori": "For readers of", "memoria": "Everything you type stays on this device. Nothing is sent anywhere.", "codice_titolo": "Enter your access code", "codice_dove": "You’ll find the access code at the end of Chapter 14. It is the same code as the online list.", "codice_etichetta": "Access code", "codice_errato": "This code doesn’t match. Check it at the end of Chapter 14 and try again.", "codice_apri": "Open the kit"}, "avvertenza": "It builds documents from your words. It does not write for you, and it does not send anything. Every line has to be true; check each document before you use it.", "id": "your-no-panic-scholarshi-b3", "lingua": "en", "libro": "Your No-Panic Scholarship Plan", "autore": "Joanna M. Kettering", "colori": {"accento": "#1F3A5F", "secondo": "#D9922E"}, "codice_impronta": "81b06015"};
+const DATI = {"titoli": ["Work", "Family responsibilities", "Volunteer and community work", "Activities, sports, and arts", "Honors", "Skills"], "invii": ["Through a link the sponsor emails to the writer", "By email", "By mail", "In a sealed envelope your child delivers"], "etichette": {"intro_testo": "Type your child’s facts once. The kit turns them into a one-page activity resume, a notes sheet for each letter writer, a follow-up message, and a thank-you letter, each ready to print or copy.", "intro_limiti": "Everything you type stays on this device. Nothing is sent anywhere. It builds documents from your words; it does not write for you. Chapters 10, 11, and 13 explain each document.", "tab_te": "1 · Your child", "tab_att": "2 · Activities", "tab_doc": "3 · Documents", "h_te": "Your child", "te_spiega": "These lines go at the top of every document. Fields marked * are needed.", "l_p_nome": "Full name *", "l_p_scuola": "High school *", "l_p_anno": "Graduation year *", "l_p_email": "Email address used on applications", "l_p_studio": "What your child plans to study or do next", "h_att": "Activities, jobs, and honors", "att_spiega": "One entry for each commitment (Section 10.2). Each one answers four questions: what and where, when and how often, what your child did, and one result your child can count. Write hours as your child counted them.", "l_a_titolo": "Heading", "l_a_cosa": "What and where *", "l_a_quando": "When (for example: Saturday mornings, junior and senior year)", "l_a_ore": "Hours a week", "l_a_anni": "Years", "l_a_fatto": "What your child did (start with a verb) *", "l_a_risultato": "One result your child can count (only with a record behind it)", "a_annulla": "Cancel", "h_doc": "Documents", "d_cv": "Activity resume", "d_note": "Notes for a letter writer", "d_sollecito": "Follow-up message", "d_grazie": "Thank-you letter", "h_cv": "One-page activity resume (Section 10.2)", "cv_spiega": "Built from steps 1 and 2, in the order of the book’s headings, with today’s date at the top. Keep it to one page: shorten entries rather than dropping work or family.", "l_cv_layout": "Layout", "cv_crea": "Build the resume", "h_note": "Notes sheet for a letter writer (Section 10.1)", "note_spiega": "One sheet for each writer. The kit adds your child’s details, plan, and activities from steps 1 and 2.", "l_n_writer": "Writer’s name", "l_n_premio": "Award name", "l_n_sponsor": "Sponsor", "l_n_scopo": "What the award is for (from the sponsor’s page)", "l_n_scadenza": "Letter due", "l_n_invio": "How the letter is sent", "l_n_momenti": "Two or three moments the writer saw", "n_crea": "Build the notes sheet", "l_n_scelta": "Activities to mention (tick the ones this writer saw)", "h_sollecito": "Follow-up message (Section 11.3)", "sollecito_spiega": "There are three good moments to write. Your child sends it from the email address on the application, to the contact on the sponsor’s own page.", "l_s_tipo": "Why you are writing", "l_s_premio": "Award name", "l_s_data": "Date sent", "l_s_conf": "Confirmation number, if there is one", "l_s_extra": "What changed (only for a change)", "s_crea": "Build the message", "h_grazie": "Thank-you letter to the sponsor (Section 13.4)", "grazie_spiega": "Your child writes it in their own words. The kit puts the four parts in order; it leaves out the amount, other awards, and any comparison with other students.", "l_g_saluto": "Greeting", "l_g_premio": "The award’s name, exactly as the sponsor writes it", "l_g_aiuto": "What the award will help your child do this year (one concrete sentence)", "l_g_scopo": "The sponsor’s purpose, in your child’s words", "l_g_college": "The college your child will attend", "g_crea": "Build the letter", "r_stampa": "Print or save as PDF", "r_copia": "Copy the text", "r_ok": "Copied.", "h_cancella": "Clear everything", "cancella_spiega": "Removes everything typed in this kit from this device.", "cancella": "Clear everything"}};
+// Base comune delle web app dei bonus: testi, salvataggio nel browser, codice d'accesso, finestre (mai alert/confirm).
+"use strict";
+const T = (k, d) => (CONFIG.testi && CONFIG.testi[k] !== undefined ? CONFIG.testi[k] : d);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const CHIAVE = "bonus:" + (CONFIG.id || "app");
+const Memoria = {
+  leggi(k, d) { try { const v = localStorage.getItem(CHIAVE + ":" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  scrivi(k, v) { try { localStorage.setItem(CHIAVE + ":" + k, JSON.stringify(v)); } catch (e) { /* senza memoria: si lavora lo stesso */ } },
+  togli(k) { try { localStorage.removeItem(CHIAVE + ":" + k); } catch (e) { /* niente */ } },
+};
+// FNV-1a 32 bit con sale: non è una serratura, è un deterrente (il codice non sta in chiaro nel file).
+function impronta(s) {
+  s = (CONFIG.id || "") + "|" + String(s).trim().toUpperCase().replace(/\s+/g, "");
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16);
+}
+function finestra(titolo, testo, bottoni) {
+  return new Promise((ok) => {
+    const m = document.createElement("div");
+    m.className = "modale";
+    m.innerHTML = `<div class="card" role="dialog" aria-modal="true"><h2>${esc(titolo)}</h2><p>${esc(testo)}</p><div class="row"></div></div>`;
+    const r = $(".row", m);
+    bottoni.forEach(([etichetta, valore, classe]) => {
+      const b = document.createElement("button");
+      b.textContent = etichetta; if (classe) b.className = classe;
+      b.onclick = () => { m.remove(); ok(valore); };
+      r.appendChild(b);
+    });
+    document.body.appendChild(m);
+    $("button", m).focus();
+  });
+}
+function intestazione() {
+  document.documentElement.lang = CONFIG.lingua || "en";
+  document.title = CONFIG.titolo;
+  if (CONFIG.colori) {
+    if (CONFIG.colori.accento) document.documentElement.style.setProperty("--acc", CONFIG.colori.accento);
+    if (CONFIG.colori.secondo) document.documentElement.style.setProperty("--sec", CONFIG.colori.secondo);
+  }
+  $("header.app .et").textContent = T("etichetta", "Extra content");
+  $("header.app h1").textContent = CONFIG.titolo;
+  $("header.app .sub").innerHTML = esc(T("per_lettori", "For readers of")) + " <i>" + esc(CONFIG.libro) + "</i>" + (CONFIG.autore ? " · " + esc(CONFIG.autore) : "");
+  const f = $("footer.app .in");
+  f.innerHTML = "";
+  [CONFIG.avvertenza, CONFIG.non_affiliato, T("memoria", "Your progress is saved only in this browser, on this device.")]
+    .filter(Boolean).forEach((t) => { const p = document.createElement("p"); p.textContent = t; f.appendChild(p); });
+}
+function porta(avvia) {
+  intestazione();
+  if (!CONFIG.codice_impronta || Memoria.leggi("aperta", false) === CONFIG.codice_impronta) { avvia(); return; }
+  const p = document.createElement("section");
+  p.id = "porta";
+  p.innerHTML = `<div class="card"><h2>${esc(T("codice_titolo", "Enter your access code"))}</h2>
+    <p class="muted">${esc(T("codice_dove", "You will find the code inside your copy of the book."))}</p>
+    <label class="lab" for="codice">${esc(T("codice_etichetta", "Access code"))}</label>
+    <input id="codice" type="text" autocomplete="off" autocapitalize="characters">
+    <p id="codice_err" class="ko nascosto">${esc(T("codice_errato", "This code doesn't match. Check it in the book and try again."))}</p>
+    <div class="row" style="margin-top:12px"><button id="codice_ok">${esc(T("codice_apri", "Open"))}</button></div></div>`;
+  $("main .in").prepend(p);
+  const prova = () => {
+    if (impronta($("#codice").value) === CONFIG.codice_impronta) { Memoria.scrivi("aperta", CONFIG.codice_impronta); p.remove(); avvia(); }
+    else { $("#codice_err").classList.remove("nascosto"); }
+  };
+  $("#codice_ok").onclick = prova;
+  $("#codice").addEventListener("keydown", (e) => { if (e.key === "Enter") prova(); });
+  $("#codice").focus();
+}
+function mescola(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// The Write-It-Once Application Kit: the student's facts typed once, four documents built from them.
+// Nothing is sent anywhere: everything stays in this browser, and "Clear everything" removes it.
+(function () {
+  try {
+    const c = new URLSearchParams(location.search).get("code");
+    if (c && CONFIG.codice_impronta && impronta(c) === CONFIG.codice_impronta) Memoria.scrivi("aperta", CONFIG.codice_impronta);
+  } catch (e) { /* the page still asks for the code */ }
+})();
+
+const TITOLI = DATI.titoli; // the resume headings of Section 10.2, in the book's order
+const INVII = DATI.invii;   // how a letter is sent (Section 10.1)
+let modifica = null;        // index of the activity being edited
+let ultimoDoc = null;       // the last document built (also used by the tests)
+
+const profilo = () => Memoria.leggi("profilo", {});
+const attivita = () => Memoria.leggi("attivita", []);
+const parole = (s) => (String(s).trim().match(/\S+/g) || []).length;
+
+function contatori() {
+  $$("main input[type=text], main textarea").forEach((el) => {
+    if (el.id === "r_testo") return;
+    let c = el.nextElementSibling;
+    if (!c || !c.classList.contains("contatore")) {
+      c = document.createElement("span");
+      c.className = "contatore";
+      el.after(c);
+    }
+    const agg = () => { c.textContent = parole(el.value) + " " + T("parole", "words") + " · " + el.value.length + " " + T("caratteri", "characters"); };
+    if (!el.dataset.conta) { el.addEventListener("input", agg); el.dataset.conta = "1"; }
+    agg();
+  });
+}
+
+function vista(q) {
+  ["te", "att", "doc"].forEach((k) => {
+    $("#v_" + k).classList.toggle("nascosto", k !== q);
+    $("#tab_" + k).className = "tab " + (k === q ? "attiva" : "sec");
+  });
+  if (q === "att") disegnaAttivita();
+}
+
+// --- 1 · About your child -----------------------------------------------------------------------------------
+function salvaProfilo() {
+  const p = profilo();
+  $$("#v_te [data-chiave]").forEach((el) => { p[el.dataset.chiave] = el.value.trim(); });
+  Memoria.scrivi("profilo", p);
+  const anno = parseInt(p.anno, 10);
+  const err = p.anno && (isNaN(anno) || anno < 2025 || anno > 2035);
+  $("#te_ok").className = err ? "ko" : "ok";
+  $("#te_ok").textContent = err ? T("anno_err", "Write the graduation year as four digits, for example 2027.") : T("salvato", "Saved on this device.");
+}
+
+// --- 2 · Activities -------------------------------------------------------------------------------------------
+function leggiForm() {
+  return { titolo: $("#a_titolo").value, cosa: $("#a_cosa").value.trim(), quando: $("#a_quando").value.trim(),
+    ore: $("#a_ore").value.trim(), anni: $("#a_anni").value.trim(), fatto: $("#a_fatto").value.trim(), risultato: $("#a_risultato").value.trim() };
+}
+function pulisciForm() {
+  ["#a_cosa", "#a_quando", "#a_ore", "#a_anni", "#a_fatto", "#a_risultato"].forEach((s) => { $(s).value = ""; });
+  $("#a_titolo").value = TITOLI[0];
+  modifica = null;
+  $("#a_salva").textContent = T("a_salva", "Add this entry");
+  $("#a_annulla").classList.add("nascosto");
+  $("#a_err").textContent = "";
+  contatori();
+}
+function salvaAttivita() {
+  const a = leggiForm();
+  const errori = [];
+  if (!a.cosa) errori.push(T("err_cosa", "Write what it is and where."));
+  if (!a.fatto) errori.push(T("err_fatto", "Write what your child did there."));
+  if (a.ore && (isNaN(Number(a.ore)) || Number(a.ore) < 0 || Number(a.ore) > 80)) errori.push(T("err_ore", "Hours per week must be a number from 0 to 80."));
+  if (a.anni && (!/^\d+$/.test(a.anni) || Number(a.anni) > 6)) errori.push(T("err_anni", "Years must be a whole number from 0 to 6."));
+  if (errori.length) { $("#a_err").textContent = errori.join(" "); return false; }
+  const l = attivita();
+  if (modifica !== null && l[modifica]) l[modifica] = a; else l.push(a);
+  Memoria.scrivi("attivita", l);
+  pulisciForm();
+  disegnaAttivita();
+  return true;
+}
+function rigaAttivita(a) {
+  const quando = [a.quando, a.ore ? a.ore + " " + T("ore_sett", "hours a week") : "", a.anni ? a.anni + " " + (a.anni === "1" ? T("anno1", "year") : T("anni", "years")) : ""].filter(Boolean).join(" · ");
+  return { quando, testo: [a.fatto, a.risultato].filter(Boolean).join(" ") };
+}
+function disegnaAttivita() {
+  const l = attivita();
+  $("#attivita").innerHTML = l.length ? l.map((a, i) => {
+    const r = rigaAttivita(a);
+    return `<article class="card att"><span class="pill">${esc(a.titolo)}</span><h3>${esc(a.cosa)}</h3>
+      <p class="muted">${esc(r.quando)}</p><p>${esc(r.testo)}</p>
+      <div class="row"><button type="button" class="sec mod" data-i="${i}">${esc(T("modifica", "Edit"))}</button>
+      <button type="button" class="ghost tog" data-i="${i}">${esc(T("togli", "Remove"))}</button></div></article>`;
+  }).join("") : `<div class="card"><p class="muted">${esc(T("nessuna", "No entries yet. Start with the most regular commitment: a job, family care, or a weekly activity."))}</p></div>`;
+}
+
+// --- 3 · Documents --------------------------------------------------------------------------------------------
+function intestazioneCv(p) {
+  return `<div class="cv-testa"><h1>${esc(p.nome || T("ph_nome", "[Your child’s full name]"))}</h1>
+    <p>${esc([p.email, p.scuola, p.anno ? T("classe", "Class of") + " " + p.anno : ""].filter(Boolean).join(" · "))}</p>
+    <p class="data">${esc(T("aggiornato", "Updated"))} ${esc(new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }))}</p></div>`;
+}
+function creaCv() {
+  const p = profilo();
+  const l = attivita();
+  const layout = $("#cv_layout").value;
+  let corpo = "";
+  TITOLI.forEach((t) => {
+    const voci = l.filter((a) => a.titolo === t);
+    if (!voci.length) return;
+    if (layout === "compatto") {
+      corpo += `<h2>${esc(t)}</h2><table class="cv-tab">` + voci.map((a) => {
+        const r = rigaAttivita(a);
+        return `<tr><td class="c1"><b>${esc(a.cosa)}</b><br><span>${esc(r.quando)}</span></td><td>${esc(r.testo)}</td></tr>`;
+      }).join("") + "</table>";
+    } else {
+      corpo += `<h2>${esc(t)}</h2>` + voci.map((a) => {
+        const r = rigaAttivita(a);
+        return `<div class="cv-voce"><p><b>${esc(a.cosa)}</b>${r.quando ? " · " + esc(r.quando) : ""}</p><p>${esc(r.testo)}</p></div>`;
+      }).join("");
+    }
+  });
+  if (!corpo) corpo = `<p class="muted">${esc(T("cv_vuoto", "Add activities in step 2 to fill this page."))}</p>`;
+  const html = `<div class="foglio cv ${layout}">${intestazioneCv(p)}${corpo}</div>`;
+  const testo = [p.nome, [p.email, p.scuola, p.anno ? "Class of " + p.anno : ""].filter(Boolean).join(" · "), ""]
+    .concat(TITOLI.flatMap((t) => { const v = l.filter((a) => a.titolo === t); return v.length ? [t.toUpperCase()].concat(v.map((a) => { const r = rigaAttivita(a); return a.cosa + (r.quando ? " · " + r.quando : "") + "\n" + r.testo; }), [""]) : []; })).join("\n");
+  mostra(T("t_cv", "One-page activity resume"), html, testo, "cv");
+}
+function creaNote() {
+  const p = profilo();
+  const v = (s) => $(s).value.trim();
+  const scelte = $$("#n_scelta input:checked").map((c) => parseInt(c.value, 10));
+  const att = attivita().filter((a, i) => scelte.includes(i));
+  const righe = [
+    [T("n_r_studente", "Student"), [p.nome, p.scuola, p.anno ? T("classe", "Class of") + " " + p.anno : "", p.email].filter(Boolean).join(" · ")],
+    [T("n_r_premio", "Award"), [v("#n_premio"), v("#n_sponsor")].filter(Boolean).join(" · ")],
+    [T("n_r_scopo", "What the award is for"), v("#n_scopo")],
+    [T("n_r_scadenza", "Letter due"), v("#n_scadenza")],
+    [T("n_r_invio", "How the letter is sent"), $("#n_invio").value],
+    [T("n_r_momenti", "Moments you saw"), v("#n_momenti")],
+    [T("n_r_studio", "What I plan to study or do next"), p.studio || ""],
+  ];
+  const html = `<div class="foglio"><h1>${esc(T("t_note", "Notes for"))} ${esc(v("#n_writer") || T("ph_writer", "[writer’s name]"))}</h1>
+    <table class="cv-tab">${righe.map(([k, x]) => `<tr><td class="c1"><b>${esc(k)}</b></td><td>${esc(x || "__________")}</td></tr>`).join("")}</table>
+    <h2>${esc(T("n_att", "Activities you may want to mention"))}</h2>
+    ${att.length ? "<ul>" + att.map((a) => `<li><b>${esc(a.cosa)}</b>: ${esc(a.fatto)}</li>`).join("") + "</ul>" : `<p class="muted">${esc(T("cv_vuoto", "Add activities in step 2 to fill this page."))}</p>`}
+    <p class="muted">${esc(T("n_allegato", "The one-page activity resume is attached."))}</p></div>`;
+  const testo = T("t_note", "Notes for") + " " + v("#n_writer") + "\n\n" + righe.map(([k, x]) => k + ": " + x).join("\n") + "\n\n" +
+    att.map((a) => "- " + a.cosa + ": " + a.fatto).join("\n");
+  mostra(T("t_note_lungo", "Notes sheet for a letter writer"), html, testo, "note");
+}
+function creaSollecito() {
+  const p = profilo();
+  const v = (s) => $(s).value.trim() || "[" + $(s).previousElementSibling.textContent.toLowerCase() + "]";
+  const nome = p.nome || T("ph_nome", "[your full name]");
+  const firma = [nome, p.scuola, p.anno ? T("classe", "class of") .toLowerCase() + " " + p.anno : ""].filter(Boolean).join(", ");
+  const conf = $("#s_conf").value.trim() ? " " + T("s_conf_frase", "My confirmation number is") + " " + $("#s_conf").value.trim() + "." : "";
+  const tipo = $("#s_tipo").value;
+  let corpo;
+  if (tipo === "conferma") corpo = `${T("s_ciao", "Hello,")} ${T("s_c1", "I submitted my application for the")} ${v("#s_premio")} ${T("s_c2", "on")} ${v("#s_data")}, ${T("s_c3", "and I have not received a confirmation. Could you tell me whether it arrived?")}`;
+  else if (tipo === "decisione") corpo = `${T("s_ciao", "Hello,")} ${T("s_d1", "I applied for the")} ${v("#s_premio")} ${T("s_c2", "on")} ${v("#s_data")}.${conf} ${T("s_d2", "Your page mentions when decisions are made, and I wanted to ask whether they have been made or when applicants will hear.")}`;
+  else corpo = `${T("s_ciao", "Hello,")} ${T("s_d1", "I applied for the")} ${v("#s_premio")} ${T("s_c2", "on")} ${v("#s_data")}.${conf} ${T("s_x1", "I am writing to let you know about a change:")} ${v("#s_extra")}.`;
+  if (tipo === "conferma") corpo += conf;
+  const testo = corpo.replace(/\s+/g, " ").trim() + "\n\n" + T("s_grazie", "Thank you,") + "\n" + firma;
+  mostra(T("t_sollecito", "Follow-up message"), `<div class="foglio lettera"><p>${esc(testo).replace(/\n/g, "<br>")}</p></div>`, testo, "sollecito");
+}
+function creaGrazie() {
+  const p = profilo();
+  const v = (s, d) => $(s).value.trim() || d;
+  const firma = [p.nome || T("ph_nome", "[your full name]"), p.scuola, v("#g_college", "")].filter(Boolean).join(", ");
+  const parti = [
+    v("#g_saluto", T("g_saluto_def", "Dear members of the committee,")),
+    T("g_1", "Thank you for choosing me for the") + " " + v("#g_premio", "[award name, as the sponsor writes it]") + ".",
+    v("#g_aiuto", "[" + T("g_aiuto_ph", "one concrete sentence: what the award will help you do this year") + "]"),
+    v("#g_scopo", "[" + T("g_scopo_ph", "the sponsor’s purpose: the person it remembers, the club’s work, the trade it supports") + "]"),
+    T("g_fine", "Thank you,"),
+    firma,
+  ];
+  const testo = parti[0] + "\n\n" + parti.slice(1, 4).join(" ") + "\n\n" + parti[4] + "\n" + parti[5];
+  mostra(T("t_grazie", "Thank-you letter to the sponsor"), `<div class="foglio lettera"><p>${esc(testo).replace(/\n/g, "<br>")}</p></div>`, testo, "grazie");
+}
+function mostra(titolo, html, testo, tipo) {
+  ultimoDoc = { tipo, testo, html };
+  $("#r_titolo").textContent = titolo;
+  $("#foglio").innerHTML = html;
+  $("#r_testo").value = testo;
+  $("#r_ok").classList.add("nascosto");
+  $("#risultato").classList.remove("nascosto");
+  $("#risultato").scrollIntoView({ block: "start" });
+}
+function apriDoc(d) {
+  $$(".form-doc").forEach((f) => f.classList.toggle("nascosto", f.id !== "f_" + d));
+  $$(".doc").forEach((b) => { b.className = "doc " + (b.dataset.doc === d ? "attiva" : "sec"); });
+  $("#risultato").classList.add("nascosto");
+  if (d === "note") {
+    const l = attivita();
+    $("#n_scelta").innerHTML = l.length ? l.map((a, i) => `<label class="scelta-att"><input type="checkbox" value="${i}" checked> ${esc(a.cosa)}</label>`).join("")
+      : `<p class="muted">${esc(T("cv_vuoto", "Add activities in step 2 to fill this page."))}</p>`;
+  }
+  contatori();
+}
+
+async function cancellaTutto() {
+  const ok = await finestra(T("c_titolo", "Clear everything?"), T("c_testo", "This removes everything typed in this kit from this device. It cannot be undone."),
+    [[T("c_si", "Clear everything"), true], [T("c_no", "Keep it"), false, "sec"]]);
+  if (!ok) return false;
+  Memoria.togli("profilo"); Memoria.togli("attivita");
+  $$("main input[type=text], main input[type=number], main textarea").forEach((el) => { el.value = ""; });
+  $("#risultato").classList.add("nascosto");
+  ultimoDoc = null;
+  disegnaAttivita();
+  contatori();
+  return true;
+}
+
+function etichette() {
+  const L = DATI.etichette;
+  Object.keys(L).forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = T(id, L[id]); });
+}
+
+function avvia() {
+  etichette();
+  $("#a_titolo").innerHTML = TITOLI.map((t) => `<option>${esc(t)}</option>`).join("");
+  $("#n_invio").innerHTML = INVII.map((t) => `<option>${esc(t)}</option>`).join("");
+  $("#cv_layout").innerHTML = `<option value="classico">${esc(T("lay_1", "Classic: headings and short paragraphs"))}</option><option value="compatto">${esc(T("lay_2", "Compact: a two-column table"))}</option>`;
+  $("#s_tipo").innerHTML = `<option value="conferma">${esc(T("st_1", "No confirmation arrived"))}</option><option value="decisione">${esc(T("st_2", "The decision date has passed"))}</option><option value="cambio">${esc(T("st_3", "Something changed"))}</option>`;
+  const p = profilo();
+  $$("#v_te [data-chiave]").forEach((el) => { el.value = p[el.dataset.chiave] || ""; });
+  $$("#v_te [data-chiave]").forEach((el) => el.addEventListener("input", salvaProfilo));
+  pulisciForm();
+  $("#tab_te").onclick = () => vista("te");
+  $("#tab_att").onclick = () => vista("att");
+  $("#tab_doc").onclick = () => vista("doc");
+  $("#a_salva").onclick = salvaAttivita;
+  $("#a_annulla").onclick = pulisciForm;
+  $("#attivita").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const i = parseInt(b.dataset.i, 10);
+    const l = attivita();
+    if (b.classList.contains("tog")) { l.splice(i, 1); Memoria.scrivi("attivita", l); disegnaAttivita(); return; }
+    if (b.classList.contains("mod") && l[i]) {
+      const a = l[i];
+      $("#a_titolo").value = a.titolo; $("#a_cosa").value = a.cosa; $("#a_quando").value = a.quando; $("#a_ore").value = a.ore;
+      $("#a_anni").value = a.anni; $("#a_fatto").value = a.fatto; $("#a_risultato").value = a.risultato;
+      modifica = i;
+      $("#a_salva").textContent = T("a_aggiorna", "Save changes");
+      $("#a_annulla").classList.remove("nascosto");
+      contatori();
+      $("#a_cosa").focus();
+    }
+  });
+  $$(".doc").forEach((b) => { b.onclick = () => apriDoc(b.dataset.doc); });
+  $("#cv_crea").onclick = creaCv;
+  $("#n_crea").onclick = creaNote;
+  $("#s_crea").onclick = creaSollecito;
+  $("#g_crea").onclick = creaGrazie;
+  $("#r_stampa").onclick = () => window.print();
+  $("#r_copia").onclick = () => {
+    const t = $("#r_testo");
+    t.classList.remove("nascosto"); t.select();
+    try { if (navigator.clipboard) navigator.clipboard.writeText(t.value).catch(() => document.execCommand("copy")); else document.execCommand("copy"); } catch (e) { /* the text stays selected */ }
+    t.classList.add("nascosto");
+    $("#r_ok").classList.remove("nascosto");
+  };
+  $("#cancella").onclick = cancellaTutto;
+  contatori();
+  vista("te");
+}
+
+porta(avvia);
+</script>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 1 · Bonus materials</title><meta name="description" content="Bonus materials for the book Your No-Panic Scholarship Plan by Joanna M. Kettering.">
+<meta property="og:title" content="Your No-Panic Scholarship Plan: bonus materials"><meta property="og:url" content="https://joannakettering.github.io/scholarship-plan/review.html"><meta property="og:image" content="cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23D9922E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="in"><span class="brand">Joanna M. <b>Kettering</b></span><span class="book">Your No-Panic Scholarship Plan</span></div></div>
+<main><div class="steps"><span class="dot on">1</span><span class="bar"></span><span class="dot">2</span><span class="step-label">&nbsp;Step 1 of 2</span></div>
+<h1>A quick <em>favor</em> first</h1>
+<p class="lead">We are a small independent publisher, and an honest review on Amazon helps other readers find a book that works for them. Two lines are enough: what helped you, and what you would like to see improved. If you like, add a photo or a short video of the book in use.</p>
+<!-- REVIEW LINK: filled from site.json (asin or amazon_review_url) once the book is live -->
+<a class="btn shine" id="review" href="https://www.amazon.com/review/create-review?asin=PLACEHOLDER-ASIN" target="_blank" rel="noopener"><span class="star">★</span> Write my review on Amazon <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg></a>
+<p class="next"><b>Write your review in the tab that opens, then come back to this tab for your bonuses.</b></p>
+<p class="mute small">Closed this page? Scan the QR code in the book again.</p>
+<div class="reveal" id="after">
+<div class="panel" style="margin-top:6px">
+<p style="margin-bottom:4px"><b>Done?</b> Come back here once your review is posted.</p>
+<a class="btn" href="bonus.html" id="done">I've left my review <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+<p class="mute">Your review is your own opinion, good or bad. The bonuses are the same either way.</p>
+
+</main>
+<div class="strip">The Full Scholarship List Online · The College Cost Workbook · The Write-It-Once Application Kit</div>
+<footer><span class="who">JOANNA M. KETTERING</span>Your No-Panic Scholarship Plan · Not affiliated with any scholarship sponsor. FAFSA is a registered trademark of Federal Student Aid, U.S. Department of Education.</footer>
+<script>
+(function(){var K='nopanic_scholarship_review_clicked',a=document.getElementById('after');
+function show(){a.className='reveal show'}
+try{if(localStorage.getItem(K)==='1')show()}catch(e){}
+document.getElementById('review').addEventListener('click',function(){try{localStorage.setItem(K,'1')}catch(e){}setTimeout(show,1200)});
+var m=document.getElementById('mail');if(m){var e=m.getAttribute('data-u')+'@'+m.getAttribute('data-d');var l=document.createElement('a');l.href='mailto:'+e;l.textContent=e;m.appendChild(l)}
+document.getElementById('done').addEventListener('click',function(){try{localStorage.setItem('nopanic_scholarship_unlocked','1')}catch(e){}});
+})();
+</script></body></html>
