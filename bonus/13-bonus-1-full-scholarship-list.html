@@ -331,7 +331,6 @@ function scheda(v, inCorta) {
     <p><b>${esc(T("c_pagina", "Sponsor’s page"))}:</b> <a href="${esc(v[F.url])}" target="_blank" rel="noopener">${esc(v[F.url].replace(/^https?:\/\//, ""))}</a></p>
     <p class="muted">${esc(T("c_controllo", "Checked"))} ${esc(DATI.controllo_voce || "12/2026")} · ${esc(v[F.id])}</p>
     ${riga}
-    <div class="row"><button type="button" class="segnala ghost" data-id="${esc(v[F.id])}">${esc(T("segnala", "Report a changed entry"))}</button></div>
   </article>`;
 }
 
